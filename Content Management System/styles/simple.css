@@ -1,0 +1,351 @@
+/* NEW THEME: CYBERPUNK NEON DARK */
+
+:root,
+::backdrop {
+  --sans-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif-font: "JetBrains Mono", monospace; /* Using a monospace for headings */
+  --mono-font: "Fira Code", Consolas, Menlo, monospace;
+  
+  --standard-border-radius: 4px; /* Sharper corners */
+
+  /* Colors - Dark & Neon */
+  --bg: #0d0d0d;         /* Deep black background */
+  --card-bg: #1a1a1a;    /* Darker card background */
+  --accent-bg: #212121;
+  
+  --text: #e0e0e0;       /* Light grey text */
+  --text-light: #a0a0a0; /* Muted grey text */
+  
+  --border: #333333;
+  
+  /* Neon Accents */
+  --accent: #00ffcc;     /* Cyan Neon */
+  --accent-secondary: #ff00ff; /* Magenta Neon */
+  
+  --code: #ff00ff;      /* Magenta for code */
+  --preformatted: #ffffff;
+  --marked: #ffdd33;
+  --disabled: #333333;
+  
+  --neon-glow: 0 0 10px rgba(0, 255, 204, 0.5), 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+textarea,
+select,
+input,
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+html {
+  font-family: var(--sans-font);
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  display: grid;
+  grid-template-columns: 1fr min(50rem, 92%) 1fr;
+  margin: 0;
+  /* Cyberpunk grid background pattern */
+  background-image: 
+    linear-gradient(rgba(13, 13, 13, 0.9), rgba(13, 13, 13, 0.9)),
+    linear-gradient(90deg, #1a1a1a 1px, transparent 1px),
+    linear-gradient(#1a1a1a 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+body > * {
+  grid-column: 2;
+}
+
+/* Header */
+body > header {
+  background-color: var(--bg);
+  border-bottom: 2px solid var(--accent); /* Neon Border */
+  text-align: left; /* Left aligned */
+  padding: 3rem 0;
+  grid-column: 2;
+  box-shadow: var(--neon-glow); /* Glow effect */
+  margin-bottom: 3rem;
+}
+
+body > header h1 {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--serif-font);
+  color: var(--accent);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: var(--neon-glow);
+}
+
+body > header p {
+  max-width: 40rem;
+  margin: 1rem 0 0 0;
+  color: var(--text-light);
+  font-family: var(--mono-font);
+}
+
+main {
+  padding-top: 0;
+}
+
+body > footer {
+  margin-top: 5rem;
+  padding: 3rem 0;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono-font);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif-font);
+  color: var(--accent-secondary); /* Magenta Headings */
+  margin-top: 3rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+h1 { font-size: 2.8rem; color: var(--accent); }
+h2 { font-size: 2.2rem; border-left: 5px solid var(--accent); padding-left: 1rem; }
+h3 { font-size: 1.75rem; }
+
+p {
+  margin: 1.5rem 0;
+}
+
+/* Links & Buttons */
+a,
+a:visited {
+  color: var(--accent);
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  transition: all 0.3s;
+}
+
+a:hover {
+  color: var(--accent-secondary);
+  border-bottom: 1px solid var(--accent-secondary);
+  text-shadow: 0 0 5px var(--accent-secondary);
+}
+
+button,
+.button,
+a.button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  border: 2px solid var(--accent);
+  background-color: transparent; /* Transparent button with neon border */
+  color: var(--accent);
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  line-height: normal;
+  border-radius: 0; /* Sharp corners */
+  font-weight: bold;
+  font-family: var(--mono-font);
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: var(--neon-glow);
+}
+
+button:hover,
+.button:hover,
+input[type="submit"]:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+  transform: translateY(-2px);
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.8);
+}
+
+button:active, .button:active {
+    transform: translateY(0);
+}
+
+/* Navigation */
+header > nav {
+  font-size: 1rem;
+  line-height: 2;
+  padding: 1.5rem 0 0 0;
+  font-family: var(--mono-font);
+}
+
+header > nav ul,
+header > nav ol {
+  align-content: space-around;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* Left aligned nav */
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+header > nav a,
+header > nav a:visited {
+  margin: 0 1rem 0.5rem 0;
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  font-weight: normal;
+  border-radius: 0;
+  transition: all 0.3s;
+}
+
+header > nav a:hover,
+header > nav a.current,
+header > nav a[aria-current="page"] {
+  color: var(--bg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  font-weight: bold;
+  box-shadow: var(--neon-glow);
+}
+
+/* Cards / Containers */
+aside, details, pre, progress {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  margin-bottom: 1rem;
+}
+
+aside {
+  font-size: 1rem;
+  width: 30%;
+  padding: 1rem;
+  margin-inline-start: 15px;
+  float: right;
+  background-color: var(--accent-bg);
+  border: 1px solid var(--accent);
+}
+
+/* Images */
+img, video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+  border: 2px solid var(--border);
+  filter: grayscale(50%) contrast(1.2); /* Cyberpunk filter */
+  transition: filter 0.5s;
+}
+
+img:hover, video:hover {
+    filter: grayscale(0%) contrast(1) drop-shadow(0 0 10px var(--accent));
+    border-color: var(--accent);
+}
+
+figure {
+  margin: 2rem 0;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 0;
+  border: 1px solid var(--border);
+}
+
+/* Code Blocks */
+pre {
+  background-color: #000; /* Pure black for code */
+  color: var(--accent);
+  padding: 1rem 1.4rem;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 0;
+  border: 1px solid var(--accent-secondary);
+}
+
+code {
+    font-family: var(--mono-font);
+    color: var(--accent-secondary);
+}
+
+pre code {
+    color: inherit;
+}
+
+/* Forms */
+textarea,
+select,
+input {
+  padding: 0.7rem;
+  margin-bottom: 1rem;
+  border-radius: 0;
+  box-shadow: none;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: all 0.3s;
+  font-family: var(--mono-font);
+}
+
+textarea:focus,
+select:focus,
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--neon-glow);
+    background-color: var(--card-bg);
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 2rem 0;
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 0;
+}
+
+td, th {
+  border: 1px solid var(--border);
+  text-align: start;
+  padding: 1rem;
+}
+
+th {
+  background-color: var(--card-bg);
+  font-weight: bold;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  font-family: var(--serif-font);
+}
+
+tr:nth-child(even) {
+  background-color: var(--accent-bg);
+}
+
+/* Notices */
+.notice {
+  background: var(--card-bg);
+  border: 2px solid var(--accent);
+  border-radius: 0;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  box-shadow: inset 0 0 20px rgba(0, 255, 204, 0.2);
+  color: var(--accent);
+  font-family: var(--mono-font);
+}

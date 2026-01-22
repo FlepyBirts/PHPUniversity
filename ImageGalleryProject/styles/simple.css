@@ -1,0 +1,107 @@
+
+html {
+  font-family: serif; /* Стандартний шрифт із зарубками (Times New Roman) */
+  background: #fff;
+  color: #000;
+  font-size: 18px; /* Трохи більший текст для читабельності */
+  line-height: 1.6;
+}
+
+body {
+  /* Обмежуємо ширину, щоб текст не розтягувався на весь екран, 
+     але прибираємо будь-які видимі рамки контейнера */
+  width: 700px;
+  margin: 2rem auto; /* Центруємо сторінку */
+  padding: 0 1rem;
+}
+
+/* Заголовки: просто жирний текст, без підкреслень */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+h1 { font-size: 2.5em; }
+h2 { font-size: 2em; }
+
+/* Посилання: стандартний синій (або чорний) колір з підкресленням */
+a {
+  color: #0000EE; /* Класичний синій колір посилань */
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #551A8B; /* Класичний фіолетовий для відвіданих */
+}
+
+/* Зображення просто вписуються в ширину */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5rem 0;
+}
+
+/* Код і цитати */
+pre, code {
+  font-family: monospace;
+  background-color: #f5f5f5; /* Легкий фон, щоб виділити код */
+  font-size: 0.9em;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+blockquote {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid #ccc; /* Єдиний декоративний елемент - лінія цитати */
+  color: #444;
+}
+
+/* Таблиці */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+/* Елементи форм - залишаємо як є у браузері (native look) */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 2rem 0;
+}
+
+/* Header & Nav - просто список посилань */
+header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+header nav ul {
+  padding: 0;
+  list-style: none;
+}
+
+header nav ul li {
+  display: inline-block;
+  margin-right: 15px;
+}
