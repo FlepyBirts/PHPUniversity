@@ -1,0 +1,313 @@
+/* MODERN SLATE DARK THEME */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Глибокий темний фон */
+    background-color: #0f172a; 
+    color: #e2e8f0;
+}
+
+body {
+    margin: 0;
+}
+
+/* NAVIGATION */
+.nav {
+    background-color: #1e293b; /* Slate-800 */
+    height: 5rem; /* Трохи вища навігація */
+    border-bottom: 1px solid #334155;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.nav__layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    transition: opacity 0.2s;
+}
+
+.nav-brand:hover {
+    opacity: 0.8;
+}
+
+.nav-brand__image {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0.75rem;
+    color: #818cf8; /* Indigo accent */
+}
+
+/* BUTTONS - Modern Gradient */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); /* Indigo to Purple */
+    color: white;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    line-height: 1.5;
+    border: 0;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(99, 102, 241, 0.6);
+    filter: brightness(1.1);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.5rem;
+    fill: currentColor;
+    top: auto; /* Скидаємо старий стиль */
+}
+
+/* MAIN LAYOUT */
+.main {
+    position: relative;
+    padding-bottom: 4rem;
+    min-height: 100vh;
+}
+
+/* Фоновий візерунок (Dots замість ліній) */
+.main::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(#334155 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.main-heading {
+    color: #f1f5f9;
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: none; /* Прибираємо капс */
+    text-align: center;
+    letter-spacing: -0.05em;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    padding-top: 0;
+    background: -webkit-linear-gradient(0deg, #c084fc, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin: 0 auto;
+}
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+
+/* CARDS */
+.card {
+    background-color: #1e293b; /* Dark Slate */
+    border: 1px solid #334155;
+    margin-bottom: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: #475569;
+}
+
+@media (min-width: 768px) {
+    .card { flex-direction: row; }
+}
+
+.card__image {
+    display: block;
+    height: 15rem;
+    width: 100%;
+    object-fit: cover;
+    box-shadow: none; /* Прибираємо тінь всередині картки */
+}
+
+@media (min-width: 768px) {
+    .card__image {
+        width: 18rem;
+        height: auto;
+        min-height: 100%;
+    }
+}
+
+.card__desc-container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card__desc-time {
+    color: #94a3b8; /* Slate-400 */
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    padding: 0;
+}
+
+.card__heading {
+    color: #f8fafc;
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+/* Прибираємо зелену лінію під заголовком */
+.card__heading::after {
+    display: none;
+}
+
+.card__paragraph {
+    color: #cbd5e1; /* Slate-300 */
+    line-height: 1.7;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    list-style-type: none;
+    margin: 3rem 0;
+    padding: 0;
+    justify-content: center; /* Центруємо пагінацію */
+}
+
+.pagination__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    background-color: #1e293b;
+    width: 2.5rem;
+    height: 2.5rem;
+    text-decoration: none;
+    margin: 0 0.25rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.pagination__link:hover {
+    color: white;
+    background-color: #334155;
+    border-color: #475569;
+}
+
+.pagination__link--active {
+    background-color: #6366f1; /* Indigo */
+    border-color: #6366f1;
+    color: white;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #0f172a;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid #1e293b;
+    text-align: center;
+}
+
+/* Прибираємо лінію у футері */
+.footer::after { display: none; }
+
+.footer__heading {
+    color: #f8fafc;
+    margin-bottom: 1rem;
+}
+
+.footer__desc {
+    color: #64748b;
+    max-width: 30rem;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* FORMS - Modern Style */
+.form-group {
+    display: block; /* Stack label and input */
+    margin-bottom: 1.5rem;
+}
+
+.from-group__label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.from-group__input {
+    display: block;
+    width: 100%;
+    color: #f8fafc;
+    background-color: #1e293b; /* Dark Input */
+    border: 1px solid #334155;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    
+   
+    flex: none;
+}
+
+.from-group__input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.form-submit {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2rem;
+}
